@@ -6,6 +6,7 @@ on:
   push:
     branches:
       - main
+      - fix/flutter-project-structure
 
 jobs:
   build:
@@ -27,16 +28,12 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Extract fixed FQMS project
+      - name: Check Flutter project
         run: |
-          test -f FQMS-main.zip
-          mkdir -p /tmp/fqms-fixed
-          unzip -q FQMS-main.zip -d /tmp/fqms-fixed
-          test -f /tmp/fqms-fixed/FQMS-main/pubspec.yaml
-          rm -rf lib
-          cp -a /tmp/fqms-fixed/FQMS-main/lib ./lib
-          cp /tmp/fqms-fixed/FQMS-main/pubspec.yaml ./pubspec.yaml
-          
+          test -f pubspec.yaml
+          test -f lib/main.dart
+          test -f lib/database/database_helper.dart
+
       - name: Generate Android project files
         run: flutter create --platforms=android --project-name fqms .
 
